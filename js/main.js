@@ -56,7 +56,7 @@
   var topo = d.getElementById('topo'), gav = d.getElementById('gaveta'), burger = d.getElementById('burger');
   function rolar() { topo.classList.toggle('solido', scrollY > 30); }
   addEventListener('scroll', rolar, { passive: true }); rolar();
-  function gaveta(a) { gav.hidden = !a; burger.setAttribute('aria-expanded', a); burger.setAttribute('aria-label', a ? 'Fechar menu' : 'Abrir menu'); d.body.style.overflow = a ? 'hidden' : ''; }
+  function gaveta(a) { gav.hidden = !a; topo.classList.toggle('aberto', a); burger.setAttribute('aria-expanded', a); burger.setAttribute('aria-label', a ? 'Fechar menu' : 'Abrir menu'); d.body.style.overflow = a ? 'hidden' : ''; }
   burger.addEventListener('click', function () { gaveta(gav.hidden); });
   gav.addEventListener('click', function (e) { if (e.target.closest('a')) gaveta(false); });
 

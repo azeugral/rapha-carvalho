@@ -73,6 +73,7 @@ body::after{content:"";position:fixed;inset:-60%;z-index:90;pointer-events:none;
 .lado{display:flex;flex-direction:column;gap:30px;container-type:inline-size;min-width:0}
 .lado-e{align-items:flex-end;text-align:right}
 .lado-d{align-items:flex-start;text-align:left}
+.so-cel{display:none}
 .nome{margin:0;font:400 min(19.5cqi,128px)/.95 var(--serif);letter-spacing:-.01em;white-space:nowrap}
 .ficha{margin:0;padding-top:14px;border-top:1px solid var(--ouro);width:min(100%,250px);transition:opacity .3s var(--ease)}
 .ficha dt{font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ouro);margin-bottom:10px}
@@ -274,6 +275,25 @@ h3{margin:0;font:400 clamp(22px,2vw,28px)/1.15 var(--serif)}
 }
 @media (min-width:1600px) and (min-height:900px){
   .q-janela{width:var(--qw,min(33vw,calc((100svh - 300px)*.8),620px))}
+}
+
+/* celular em pé: o nome aparece só no hero (marca do topo surge ao rolar);
+   fichas viram duas linhas centradas, rótulo + título, sem subtítulo */
+@media (max-width:900px){
+  .marca{opacity:0;transition:opacity .3s var(--ease)}
+  .topo.solido .marca,.topo.aberto .marca{opacity:1}
+}
+@media (max-width:900px) and (min-height:501px){
+  .lado .ficha{grid-column:1/-1;justify-self:center;width:auto;max-width:100%;border-top:0;padding-top:0;
+    display:flex;align-items:baseline;justify-content:center;gap:12px;text-align:center}
+  .lado-e .ficha{grid-row:3;margin-top:6px}
+  .lado-d .ficha{grid-row:4;margin-top:-8px}
+  .lado .ficha dt{margin:0}
+  .lado .ficha .f-t{white-space:nowrap}
+  .lado .ficha .f-s{display:none}
+  .so-cel{display:inline}
+  .lado-e .nome{grid-column:1/-1;justify-self:center}
+  .lado-d .nome{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
